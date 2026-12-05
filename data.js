@@ -69,7 +69,8 @@ const APP_CONFIG = {
       id: 1,
       category: "recharge",
       title: "Gateway order #ORD-20261204...",
-      amount: "+₹800.00",
+      amount: 800,
+      positive: true,
       time: "4 Dec, 01:36 pm",
       status: "Credited"
     },
@@ -77,7 +78,8 @@ const APP_CONFIG = {
       id: 2,
       category: "yields",
       title: "Daily Plan Yield #YD-20261204...",
-      amount: "+₹265.00",
+      amount: 265,
+      positive: true,
       time: "4 Dec, 09:00 am",
       status: "Credited"
     },
@@ -85,7 +87,8 @@ const APP_CONFIG = {
       id: 3,
       category: "rebates",
       title: "Level 1 Team Rebate #RB-20261126...",
-      amount: "+₹300.00",
+      amount: 300,
+      positive: true,
       time: "26 Nov, 05:15 pm",
       status: "Credited"
     }
@@ -96,7 +99,7 @@ const APP_CONFIG = {
     availableBalance: 0,
     rechargeBalance: 0,
     totalIncome: 0,
-    supportHandle: "@PortalSupport"
+    supportHandle: "@aditya_kumar_60"
   }
 };
 
@@ -112,6 +115,8 @@ function getPortalState() {
     activePackages: Number(APP_CONFIG.incomeSummary.activePackages) || 0,
     dailyReturn: Number(APP_CONFIG.incomeSummary.dailyReturn) || 0,
     totalInvested: Number(APP_CONFIG.incomeSummary.totalInvested) || 0,
+    isNewUser: false,
+    telegramPromptShown: false,
     bankDetails: {
       method: "upi",
       realName: "",
