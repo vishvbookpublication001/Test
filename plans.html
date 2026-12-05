@@ -7,91 +7,89 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="page-shell">
-    <div class="mobile-frame">
-      <!-- Top Purple Header Banner -->
-      <div class="purple-grad h-32 w-full rounded-b-3xl p-4 text-white flex items-start justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-sm font-bold text-purple-900">✦</span>
-          <span class="text-sm font-bold tracking-tight">Member Plans</span>
+<body class="min-h-screen">
+  <div class="mobile-frame flex flex-col">
+    <!-- Top Purple Header Banner -->
+    <div class="purple-grad h-32 w-full rounded-b-3xl p-4 text-white flex items-start justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-sm font-bold">✦</span>
+        <span class="text-sm font-bold tracking-tight">Member Plans</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="openTelegramModal()" class="text-[11px] font-semibold bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-full transition">
+          Telegram
+        </button>
+        <button type="button" onclick="openWelcomeModal()" class="text-[11px] font-semibold bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full transition">
+          Welcome Info
+        </button>
+      </div>
+    </div>
+
+    <div class="px-3.5 -mt-14 z-10 space-y-3">
+      <!-- Quick Actions Card -->
+      <div class="ui-card p-3.5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold text-gray-900">Quick actions</h2>
+          <span class="label-xs">Instant access</span>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="openTelegramModal()" class="text-[11px] font-semibold bg-white text-purple-900 px-2.5 py-1 rounded-full border-none cursor-pointer">
-            Telegram
-          </button>
-          <button type="button" onclick="openWelcomeModal()" class="text-[11px] font-semibold bg-white text-purple-900 px-3 py-1 rounded-full border-none cursor-pointer">
-            Welcome Info
-          </button>
+
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <a href="recharge.html" class="bg-purple-50/70 hover:bg-purple-100/70 border border-purple-100 rounded-2xl p-2.5 flex flex-col items-center gap-1.5 transition">
+            <span class="w-9 h-9 rounded-xl purple-grad text-white flex items-center justify-center text-sm shadow-sm">💳</span>
+            <span class="text-[11px] font-semibold text-gray-800">Recharge</span>
+          </a>
+
+          <a href="recharge.html?mode=withdraw" class="bg-purple-50/70 hover:bg-purple-100/70 border border-purple-100 rounded-2xl p-2.5 flex flex-col items-center gap-1.5 transition">
+            <span class="w-9 h-9 rounded-xl purple-grad text-white flex items-center justify-center text-sm shadow-sm">💸</span>
+            <span class="text-[11px] font-semibold text-gray-800">Withdraw</span>
+          </a>
+
+          <a href="invite.html" class="bg-purple-50/70 hover:bg-purple-100/70 border border-purple-100 rounded-2xl p-2.5 flex flex-col items-center gap-1.5 transition">
+            <span class="w-9 h-9 rounded-xl purple-grad text-white flex items-center justify-center text-sm shadow-sm">🎁</span>
+            <span class="text-[11px] font-semibold text-gray-800">Invite</span>
+          </a>
         </div>
       </div>
 
-      <div class="px-3.5 -mt-14 z-10 space-y-3">
-        <!-- Quick Actions Card -->
-        <div class="ui-card p-3.5">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-xs font-bold text-gray-900">Quick actions</h2>
-            <span class="label-xs">Instant access</span>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2.5 text-center">
-            <a href="recharge.html" class="bg-purple-50 border border-purple-100 rounded-2xl p-2.5 flex flex-col items-center gap-1.5" style="text-decoration:none;">
-              <span class="w-9 h-9 rounded-xl purple-grad text-white flex items-center justify-center text-sm">💳</span>
-              <span class="text-[11px] font-semibold text-gray-800">Recharge</span>
-            </a>
-
-            <a href="recharge.html?mode=withdraw" class="bg-purple-50 border border-purple-100 rounded-2xl p-2.5 flex flex-col items-center gap-1.5" style="text-decoration:none;">
-              <span class="w-9 h-9 rounded-xl purple-grad text-white flex items-center justify-center text-sm">💸</span>
-              <span class="text-[11px] font-semibold text-gray-800">Withdraw</span>
-            </a>
-
-            <a href="invite.html" class="bg-purple-50 border border-purple-100 rounded-2xl p-2.5 flex flex-col items-center gap-1.5" style="text-decoration:none;">
-              <span class="w-9 h-9 rounded-xl purple-grad text-white flex items-center justify-center text-sm">🎁</span>
-              <span class="text-[11px] font-semibold text-gray-800">Invite</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Normal vs VIP Switch -->
-        <div class="ui-card p-1.5 grid grid-cols-2 gap-1.5">
-          <button id="btn-normal" type="button" onclick="loadTab('normal')" class="py-2 rounded-xl text-xs font-bold btn-purple">
-            Normal Plans
-          </button>
-          <button id="btn-vip" type="button" onclick="loadTab('vip')" class="py-2 rounded-xl text-xs font-semibold text-gray-700 bg-purple-50 border-none cursor-pointer">
-            VIP Plans
-          </button>
-        </div>
-
-        <!-- Plans / Team Dynamic Container -->
-        <div id="plans-list" class="space-y-3"></div>
+      <!-- Normal vs VIP Switch -->
+      <div class="ui-card p-1.5 grid grid-cols-2 gap-1.5">
+        <button id="btn-normal" type="button" onclick="loadTab('normal')" class="py-2 rounded-xl text-xs font-bold btn-purple text-white shadow transition">
+          Normal Plans
+        </button>
+        <button id="btn-vip" type="button" onclick="loadTab('vip')" class="py-2 rounded-xl text-xs font-semibold text-gray-600 bg-purple-50/70 transition">
+          VIP Plans
+        </button>
       </div>
+
+      <!-- Plans / Team Dynamic Container -->
+      <div id="plans-list" class="space-y-3"></div>
     </div>
   </div>
 
   <!-- Join Telegram Popup (First-Time New User) -->
-  <div id="telegram-modal" class="modal-backdrop hidden">
-    <div class="modal-box text-center space-y-3">
-      <button type="button" onclick="closeTelegramModal()" class="absolute top-3 right-3 text-gray-500 text-xs font-bold bg-transparent border-none cursor-pointer">✕</button>
-      <div class="w-12 h-12 rounded-2xl purple-grad text-white mx-auto flex items-center justify-center text-xl">
+  <div id="telegram-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white w-full max-w-[350px] rounded-2xl p-5 relative shadow-2xl text-center space-y-3">
+      <button type="button" onclick="closeTelegramModal()" class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 text-xs font-bold">✕</button>
+      <div class="w-12 h-12 rounded-2xl purple-grad text-white mx-auto flex items-center justify-center text-xl shadow">
         ✈️
       </div>
       <div>
-        <span class="text-[10px] font-bold uppercase bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">
           Official Community
         </span>
         <h3 class="text-sm font-extrabold text-gray-900 mt-1.5">Join Official Telegram</h3>
-        <p class="text-[11px] text-gray-600 mt-1">
+        <p class="text-[11px] text-gray-500 mt-1 leading-relaxed">
           Get instant payout proofs, daily plan updates, and 24/7 support announcements on Telegram.
         </p>
       </div>
-      <div class="bg-purple-50 border border-purple-100 rounded-xl px-3 py-2 text-xs font-bold text-purple-900">
+      <div class="bg-purple-50/80 border border-purple-100 rounded-xl px-3 py-2 text-xs font-bold text-purple-900">
         @aditya_kumar_60
       </div>
-      <div class="space-y-2 pt-1">
-        <button type="button" onclick="joinTelegramNow()" class="btn-purple w-full text-white text-xs font-bold py-2.5 rounded-xl">
+      <div class="space-y-2 pt-0.5">
+        <button type="button" onclick="joinTelegramNow()" class="btn-purple w-full text-white text-xs font-bold py-2.5 rounded-xl shadow">
           Join Telegram Channel →
         </button>
-        <button type="button" onclick="closeTelegramModal()" class="w-full text-[11px] font-semibold text-gray-600 py-1.5 bg-transparent border-none cursor-pointer">
+        <button type="button" onclick="closeTelegramModal()" class="w-full text-[11px] font-semibold text-gray-500 py-1.5 hover:text-gray-800">
           Maybe Later
         </button>
       </div>
@@ -99,9 +97,9 @@
   </div>
 
   <!-- Confirm Plan Purchase Modal -->
-  <div id="confirm-purchase-modal" class="modal-backdrop hidden">
-    <div class="modal-box space-y-3.5">
-      <button type="button" onclick="closePurchaseModal()" class="absolute top-3 right-3 text-gray-500 text-xs font-bold bg-transparent border-none cursor-pointer">✕</button>
+  <div id="confirm-purchase-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white w-full max-w-[355px] rounded-2xl p-5 relative shadow-2xl space-y-3.5">
+      <button type="button" onclick="closePurchaseModal()" class="absolute top-3.5 right-3.5 text-gray-400 hover:text-gray-700 text-xs font-bold">✕</button>
 
       <div class="text-center">
         <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 mx-auto flex items-center justify-center text-base font-bold">
@@ -111,9 +109,9 @@
       </div>
 
       <!-- Wallet Coin Balance Box -->
-      <div class="bg-purple-50 border border-purple-100 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+      <div class="bg-purple-50/70 border border-purple-100 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
         <div>
-          <p class="text-[10px] font-semibold text-gray-600">Wallet Coin Balance</p>
+          <p class="text-[10px] font-semibold text-gray-500">Wallet Coin Balance</p>
           <p id="cp-wallet-bal" class="text-sm font-extrabold text-gray-900 mt-0.5">₹0.00</p>
         </div>
         <span id="cp-balance-badge" class="text-[10px] font-bold bg-red-100 text-red-600 px-2.5 py-1 rounded-full">
@@ -122,41 +120,42 @@
       </div>
 
       <!-- Insufficient Balance Warning -->
-      <div id="cp-low-warning" class="bg-red-50 border border-red-200 rounded-xl px-3 py-2 text-[11px] text-red-700 hidden">
+      <div id="cp-low-warning" class="bg-red-50 border border-red-200 rounded-xl px-3 py-2 text-[11px] text-red-700 leading-snug hidden">
         <p id="cp-low-text" class="font-semibold">Insufficient wallet coins.</p>
         <p class="text-[10.5px] text-red-600 mt-0.5">Please recharge your wallet coins to buy this plan.</p>
       </div>
 
       <!-- Plan Breakdown -->
-      <div class="bg-gray-50 border border-gray-200 rounded-xl p-3 text-xs space-y-1.5">
+      <div class="bg-gray-50/90 border border-gray-100 rounded-xl p-3 text-xs space-y-1.5">
         <div class="flex justify-between items-center">
-          <span class="text-gray-600">Selected Tier:</span>
+          <span class="text-gray-500">Selected Tier:</span>
           <span id="cp-tier" class="font-bold text-gray-900 text-right">—</span>
         </div>
         <div class="flex justify-between items-center">
-          <span class="text-gray-600">Purchase Price:</span>
+          <span class="text-gray-500">Purchase Price:</span>
           <span id="cp-price" class="font-bold text-gray-900">₹0</span>
         </div>
         <div class="flex justify-between items-center">
-          <span class="text-gray-600">Daily Income Reward:</span>
+          <span class="text-gray-500">Daily Income Reward:</span>
           <span id="cp-daily" class="font-bold text-emerald-700">+₹0/day</span>
         </div>
         <div class="flex justify-between items-center">
-          <span class="text-gray-600">Plan Duration:</span>
+          <span class="text-gray-500">Plan Duration:</span>
           <span id="cp-days" class="font-semibold text-gray-800">0 Days</span>
         </div>
-        <div class="flex justify-between items-center pt-1">
-          <span class="text-gray-600">Total Collectable:</span>
+        <div class="flex justify-between items-center pt-1 border-t border-gray-200/70">
+          <span class="text-gray-500">Total Collectable:</span>
           <span id="cp-total" class="font-extrabold text-purple-900">₹0</span>
         </div>
       </div>
 
       <!-- Footer Actions -->
       <div class="grid grid-cols-5 gap-2 pt-1">
-        <button type="button" onclick="closePurchaseModal()" class="col-span-2 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 bg-white cursor-pointer">
+        <button type="button" onclick="closePurchaseModal()" class="col-span-2 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition">
           Cancel
         </button>
-        <button id="cp-action-btn" type="button" onclick="handleConfirmPurchase()" class="col-span-3 py-2.5 rounded-xl text-xs font-bold btn-green">
+        <button id="cp-action-btn" type="button" onclick="handleConfirmPurchase()"
+          class="col-span-3 py-2.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow transition">
           Recharge Coins Now →
         </button>
       </div>
@@ -164,16 +163,16 @@
   </div>
 
   <!-- Welcome Info Modal -->
-  <div id="welcome-modal" class="modal-backdrop hidden">
-    <div class="modal-box space-y-3">
+  <div id="welcome-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white w-full max-w-[350px] rounded-2xl p-5 shadow-2xl space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-bold text-gray-900">Welcome &amp; Rules</h3>
-        <button type="button" onclick="closeWelcomeModal()" class="text-gray-500 text-xs font-bold bg-transparent border-none cursor-pointer">✕</button>
+        <button type="button" onclick="closeWelcomeModal()" class="text-gray-400 hover:text-gray-700 text-xs font-bold">✕</button>
       </div>
-      <p class="text-xs text-gray-600">
+      <p class="text-xs text-gray-600 leading-relaxed">
         Daily rewards are credited automatically on active plans. Minimum deposit and withdrawal limits apply.
       </p>
-      <div class="bg-purple-50 border border-purple-100 rounded-xl p-3 text-xs space-y-1.5">
+      <div class="bg-purple-50/80 border border-purple-100 rounded-xl p-3 text-xs space-y-1.5">
         <div class="flex justify-between">
           <span class="text-gray-600">Minimum Deposit:</span>
           <span id="modal-min-dep" class="font-bold text-purple-900">₹300</span>
@@ -183,7 +182,7 @@
           <span id="modal-min-with" class="font-bold text-purple-900">₹120</span>
         </div>
       </div>
-      <button type="button" onclick="closeWelcomeModal()" class="btn-purple w-full text-white py-2.5 rounded-xl">
+      <button type="button" onclick="closeWelcomeModal()" class="btn-purple w-full text-white py-2.5 rounded-xl shadow">
         Got It
       </button>
     </div>
@@ -203,9 +202,9 @@
 
     function renderTeamView() {
       document.getElementById("btn-normal").className =
-        "py-2 rounded-xl text-xs font-semibold text-gray-700 bg-purple-50 border-none cursor-pointer";
+        "py-2 rounded-xl text-xs font-semibold text-gray-600 bg-purple-50/70 transition";
       document.getElementById("btn-vip").className =
-        "py-2 rounded-xl text-xs font-semibold text-gray-700 bg-purple-50 border-none cursor-pointer";
+        "py-2 rounded-xl text-xs font-semibold text-gray-600 bg-purple-50/70 transition";
 
       const code = APP_CONFIG.defaultInviteCode || "DEMO123";
       const shareLink = `${window.location.origin}/index.html?ref=${code}`;
@@ -214,212 +213,4 @@
         <div class="ui-card p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-[13.5px] font-bold text-gray-900">My Team Overview</h3>
-              <p class="label-xs">3-level referral commission structure</p>
-            </div>
-            <a href="invite.html" class="btn-purple text-white text-[11px] px-3 py-1.5 rounded-lg">
-              Invite Link
-            </a>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-purple-50 border border-purple-100 rounded-xl p-2.5">
-              <p class="label-xs">Level 1</p>
-              <p class="text-xs font-extrabold text-purple-900 mt-0.5">40%</p>
-              <p class="label-xs mt-0.5">0 Members</p>
-            </div>
-            <div class="bg-purple-50 border border-purple-100 rounded-xl p-2.5">
-              <p class="label-xs">Level 2</p>
-              <p class="text-xs font-extrabold text-purple-900 mt-0.5">3%</p>
-              <p class="label-xs mt-0.5">0 Members</p>
-            </div>
-            <div class="bg-purple-50 border border-purple-100 rounded-xl p-2.5">
-              <p class="label-xs">Level 3</p>
-              <p class="text-xs font-extrabold text-purple-900 mt-0.5">1%</p>
-              <p class="label-xs mt-0.5">0 Members</p>
-            </div>
-          </div>
-
-          <div class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-            <span class="text-[11px] text-gray-600 truncate">${shareLink}</span>
-            <button type="button" onclick="navigator.clipboard?.writeText('${shareLink}'); alert('Referral link copied.');"
-              class="btn-purple text-white text-[11px] px-3 py-1 rounded-lg shrink-0">
-              Copy
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function loadTab(tab) {
-      if (tab === "team") {
-        renderTeamView();
-        return;
-      }
-
-      const isNormal = tab === "normal";
-      document.getElementById("btn-normal").className = isNormal
-        ? "py-2 rounded-xl text-xs font-bold btn-purple"
-        : "py-2 rounded-xl text-xs font-semibold text-gray-700 bg-purple-50 border-none cursor-pointer";
-      document.getElementById("btn-vip").className = !isNormal
-        ? "py-2 rounded-xl text-xs font-bold btn-purple"
-        : "py-2 rounded-xl text-xs font-semibold text-gray-700 bg-purple-50 border-none cursor-pointer";
-
-      const list = APP_CONFIG.plans[tab] || [];
-      currentPlansCache = list;
-
-      document.getElementById("plans-list").innerHTML = list.map((p, idx) => `
-        <div class="ui-card p-4">
-          <h3 class="text-[13.5px] font-bold text-gray-900 mb-3">${p.title}</h3>
-          <div class="flex items-center gap-3.5">
-            <div class="w-20 h-20 rounded-xl purple-grad text-white flex flex-col justify-between p-2 shrink-0 relative overflow-hidden">
-              <span class="text-[9px] font-semibold bg-white text-purple-900 px-1.5 py-0.5 rounded">${p.badge}</span>
-              <span class="text-[11px] font-extrabold">Offer Pack</span>
-            </div>
-
-            <div class="flex-1 text-xs space-y-1.5">
-              <div class="flex justify-between items-center">
-                <span class="text-gray-600 flex items-center gap-1.5">● Price</span>
-                <span class="font-bold text-purple-900">₹${Number(p.price).toLocaleString("en-IN")}</span>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-gray-600 flex items-center gap-1.5">● Daily</span>
-                <span class="font-bold text-purple-900">₹${Number(p.daily).toLocaleString("en-IN")}</span>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-gray-600 flex items-center gap-1.5">● Total</span>
-                <span class="font-bold text-purple-900">₹${Number(p.total).toLocaleString("en-IN")}</span>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-gray-600 flex items-center gap-1.5">● End day</span>
-                <span class="font-semibold text-gray-800">${p.days}</span>
-              </div>
-            </div>
-          </div>
-
-          <button type="button" onclick="openPurchaseModal(${idx})" class="btn-purple w-full text-white py-2.5 rounded-xl mt-3.5 px-4">
-            <span>Buy Now 🛒</span>
-            <span class="w-5 h-5 rounded-full bg-white text-purple-900 flex items-center justify-center text-[11px] font-extrabold">›</span>
-          </button>
-        </div>
-      `).join("");
-    }
-
-    function openPurchaseModal(index) {
-      const plan = currentPlansCache[index];
-      if (!plan) return;
-      selectedPlanForPurchase = plan;
-
-      const state = getPortalState();
-      const coins = getWalletCoins(state);
-      const price = Number(plan.price || 0);
-      const daily = Number(plan.daily || 0);
-      const total = Number(plan.total || 0);
-      const isEnough = coins >= price;
-
-      document.getElementById("cp-wallet-bal").textContent = "₹" + coins.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("cp-tier").textContent = plan.title;
-      document.getElementById("cp-price").textContent = "₹" + price.toLocaleString("en-IN");
-      document.getElementById("cp-daily").textContent = "+₹" + daily.toLocaleString("en-IN") + "/day";
-      document.getElementById("cp-days").textContent = plan.days;
-      document.getElementById("cp-total").textContent = "₹" + total.toLocaleString("en-IN");
-
-      const badge = document.getElementById("cp-balance-badge");
-      const warn = document.getElementById("cp-low-warning");
-      const actionBtn = document.getElementById("cp-action-btn");
-
-      if (!isEnough) {
-        badge.textContent = "Low Coins";
-        badge.className = "text-[10px] font-bold bg-red-100 text-red-600 px-2.5 py-1 rounded-full";
-        document.getElementById("cp-low-text").textContent =
-          `Insufficient wallet coins. You need ₹${price.toLocaleString("en-IN")}, but have ₹${coins.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`;
-        warn.classList.remove("hidden");
-        actionBtn.textContent = "Recharge Coins Now →";
-        actionBtn.className = "col-span-3 py-2.5 rounded-xl text-xs font-bold btn-green";
-      } else {
-        badge.textContent = "Sufficient";
-        badge.className = "text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full";
-        warn.classList.add("hidden");
-        actionBtn.textContent = "Confirm Purchase →";
-        actionBtn.className = "col-span-3 py-2.5 rounded-xl text-xs font-bold btn-purple";
-      }
-
-      document.getElementById("confirm-purchase-modal").classList.remove("hidden");
-    }
-
-    function closePurchaseModal() {
-      document.getElementById("confirm-purchase-modal").classList.add("hidden");
-      selectedPlanForPurchase = null;
-    }
-
-    function handleConfirmPurchase() {
-      const plan = selectedPlanForPurchase;
-      if (!plan) return;
-
-      const state = getPortalState();
-      const coins = getWalletCoins(state);
-      const price = Number(plan.price || 0);
-
-      if (coins < price) {
-        window.location.href = `recharge.html?amount=${price}`;
-        return;
-      }
-
-      let remaining = price;
-      const rec = Number(state.rechargeBalance || 0);
-      if (rec >= remaining) {
-        state.rechargeBalance = rec - remaining;
-      } else {
-        remaining -= rec;
-        state.rechargeBalance = 0;
-        state.availableBalance = Math.max(0, Number(state.availableBalance || 0) - remaining);
-      }
-
-      state.activePackages = Number(state.activePackages || 0) + 1;
-      state.dailyReturn = Number(state.dailyReturn || 0) + Number(plan.daily || 0);
-      state.totalInvested = Number(state.totalInvested || 0) + price;
-
-      savePortalState(state);
-      closePurchaseModal();
-      window.location.href = "income.html";
-    }
-
-    function openTelegramModal() {
-      document.getElementById("telegram-modal").classList.remove("hidden");
-    }
-
-    function closeTelegramModal() {
-      document.getElementById("telegram-modal").classList.add("hidden");
-      const state = getPortalState();
-      state.telegramPromptShown = true;
-      savePortalState(state);
-    }
-
-    function joinTelegramNow() {
-      const state = getPortalState();
-      state.telegramPromptShown = true;
-      savePortalState(state);
-      window.open("https://t.me/aditya_kumar_60", "_blank");
-      closeTelegramModal();
-    }
-
-    function openWelcomeModal() {
-      document.getElementById("modal-min-dep").textContent = "₹" + APP_CONFIG.minDeposit;
-      document.getElementById("modal-min-with").textContent = "₹" + APP_CONFIG.minWithdraw;
-      document.getElementById("welcome-modal").classList.remove("hidden");
-    }
-
-    function closeWelcomeModal() {
-      document.getElementById("welcome-modal").classList.add("hidden");
-    }
-
-    loadTab(initialTab);
-    renderBottomNav(initialTab === "team" ? "team" : "plans");
-
-    const initState = getPortalState();
-    if (initState.isNewUser && !initState.telegramPromptShown) {
-      openTelegramModal();
-    }
-  </script>
-</body>
-</html>
+              <h3 class="text-[13.5
