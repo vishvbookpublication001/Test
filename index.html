@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In / Register — Member Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .auth-hero {
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+  <div class="mobile-frame flex flex-col">
+    <!-- Top Purple Header with Background Image Layer -->
+    <div class="auth-hero purple-grad h-44 w-full rounded-b-3xl p-5 text-white flex flex-col justify-between">
+      <img id="auth-bg-image" src="auth-bg.jpg" alt="" class="auth-hero-img" onerror="this.style.display='none'" />
+
+      <div class="relative z-10 flex items-center justify-between">
+        <span class="text-xs font-semibold bg-white/15 px-3 py-1 rounded-full">✦ Member Portal</span>
+        <span class="text-[11px] text-purple-100 font-medium">24/7 Support</span>
+      </div>
+
+      <div class="relative z-10">
+        <h1 class="text-lg font-extrabold tracking-tight">Welcome Back</h1>
+        <p class="text-xs text-purple-100 mt-0.5">Sign in to manage plans, wallet &amp; income</p>
+      </div>
+    </div>
+
+    <!-- Auth Card -->
+    <div class="px-4 -mt-8 z-10">
+      <div class="ui-card p-4 space-y-4">
+        <!-- Login / Register Tabs -->
+        <div class="grid grid-cols-2 gap-1.5 bg-purple-50/80 p-1 rounded-xl border border-purple-100">
+          <button id="tab-login" type="button" onclick="switchAuthTab('login')"
+            class="py-2 rounded-lg text-xs font-bold btn-purple text-white shadow transition">
+            Login
+          </button>
+          <button id="tab-register" type="button" onclick="switchAuthTab('register')"
+            class="py-2 rounded-lg text-xs font-semibold text-gray-600 transition">
+            Register
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" onsubmit="handleAuthSubmit(event, 'login')" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">Mobile Number</label>
+            <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-gray-50/60 focus-within:border-purple-600">
+              <span class="px-3 py-2.5 text-xs font-bold text-purple-900 bg-purple-50 border-r border-gray-200">+91</span>
+              <input id="login-phone" type="tel" maxlength="10" required placeholder="Enter 10-digit mobile number"
+                class="w-full px-3 py-2.5 text-xs text-gray-900 bg-transparent outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">Password</label>
+            <input id="login-pass" type="password" required placeholder="Enter password"
+              class="w-full px-3 py-2.5 text-xs text-gray-900 bg-gray-50/60 border border-gray-200 rounded-xl outline-none focus:border-purple-600" />
+          </div>
+
+          <button type="submit" class="btn-purple w-full text-white py-3 rounded-xl shadow-md flex items-center justify-center gap-2">
+            <span>Login Now</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" onsubmit="handleAuthSubmit(event, 'register')" class="space-y-3 hidden">
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">Mobile Number</label>
+            <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-gray-50/60 focus-within:border-purple-600">
+              <span class="px-3 py-2.5 text-xs font-bold text-purple-900 bg-purple-50 border-r border-gray-200">+91</span>
+              <input id="reg-phone" type="tel" maxlength="10" required placeholder="Enter 10-digit mobile number"
+                class="w-full px-3 py-2.5 text-xs text-gray-900 bg-transparent outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">Create Password</label>
+            <input id="reg-pass" type="password" required placeholder="Create password"
+              class="w-full px-3 py-2.5 text-xs text-gray-900 bg-gray-50/60 border border-gray-200 rounded-xl outline-none focus:border-purple-600" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">Withdrawal PIN</label>
+            <input id="reg-pin" type="password" maxlength="6" required placeholder="Set 4–6 digit PIN"
+              class="w-full px-3 py-2.5 text-xs text-gray-900 bg-gray-50/60 border border-gray-200 rounded-xl outline-none focus:border-purple-600" />
+          </div>
+
+          <div class="bg-purple-50/80 border border-purple-100 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+            <span class="text-gray-600 font-medium">Invite Code</span>
+            <span id="reg-invite-badge" class="font-extrabold text-purple-900">DEMO123</span>
+          </div>
+
+          <button type="submit" class="btn-purple w-full text-white py-3 rounded-xl shadow-md flex items-center justify-center gap-2">
+            <span>Create Account</span>
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const refCode = params.get("ref") || APP_CONFIG.defaultInviteCode || "DEMO123";
+    document.getElementById("reg-invite-badge").textContent = refCode;
+
+    function switchAuthTab(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("tab-login").className = isLogin
+        ? "py-2 rounded-lg text-xs font-bold btn-purple text-white shadow transition"
+        : "py-2 rounded-lg text-xs font-semibold text-gray-600 transition";
+      document.getElementById("tab-register").className = !isLogin
+        ? "py-2 rounded-lg text-xs font-bold btn-purple text-white shadow transition"
+        : "py-2 rounded-lg text-xs font-semibold text-gray-600 transition";
+
+      document.getElementById("form-login").classList.toggle("hidden", !isLogin);
+      document.getElementById("form-register").classList.toggle("hidden", isLogin);
+    }
+
+    function formatMaskedPhone(raw) {
+      const digits = (raw || "").replace(/\D/g, "").slice(0, 10);
+      if (digits.length < 10) return APP_CONFIG.profileData.phoneMasked;
+      return `+91 ${digits.slice(0, 2)}****${digits.slice(-4)}`;
+    }
+
+    function handleAuthSubmit(e, mode) {
+      e.preventDefault();
+      const rawPhone = mode === "login"
+        ? document.getElementById("login-phone").value
+        : document.getElementById("reg-phone").value;
+
+      const state = getPortalState();
+      state.phone = formatMaskedPhone(rawPhone);
+
+      if (mode === "register") {
+        state.isNewUser = true;
+        state.telegramPromptShown = false;
+      }
+
+      savePortalState(state);
+      window.location.href = "plans.html";
+    }
+  </script>
+</body>
+</html>

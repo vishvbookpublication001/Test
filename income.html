@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Income — Member Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex justify-center">
+  <div class="mobile-frame flex flex-col">
+    <!-- Top Purple Header -->
+    <div class="purple-grad h-36 w-full rounded-b-3xl p-4 text-white flex items-start justify-between">
+      <div>
+        <span class="text-[10px] font-semibold bg-white/15 px-2.5 py-1 rounded-full">PORTFOLIO</span>
+        <h1 class="text-base font-extrabold tracking-tight mt-2">Income &amp; Balances</h1>
+      </div>
+      <button type="button" onclick="openIncomeDetailsModal()"
+        class="text-[11px] font-bold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition">
+        Details ↗
+      </button>
+    </div>
+
+    <div class="px-3.5 -mt-12 z-10 space-y-3">
+      <!-- Main Balances Card -->
+      <div class="ui-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="label-xs">Available Balance</p>
+            <p id="inc-avail-bal" class="text-xl font-extrabold text-purple-900 mt-0.5">₹0</p>
+          </div>
+          <a href="recharge.html?mode=withdraw" class="btn-purple text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow">
+            Withdraw
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-purple-50">
+          <div class="bg-purple-50/70 rounded-xl p-2.5">
+            <p class="label-xs">Recharge Balance</p>
+            <p id="inc-recharge-bal" class="text-xs font-extrabold text-gray-900 mt-0.5">₹0</p>
+          </div>
+          <div class="bg-purple-50/70 rounded-xl p-2.5">
+            <p class="label-xs">Total Income</p>
+            <p id="inc-total-bal" class="text-xs font-extrabold text-purple-900 mt-0.5">₹0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Metrics -->
+      <div class="ui-card p-3.5 grid grid-cols-3 gap-2 text-center divide-x divide-purple-100">
+        <div>
+          <p class="label-xs">Active Plans</p>
+          <p id="inc-active-pkgs" class="text-xs font-extrabold text-gray-900 mt-1">0</p>
+        </div>
+        <div>
+          <p class="label-xs">Daily Return</p>
+          <p id="inc-daily-ret" class="text-xs font-extrabold text-purple-900 mt-1">₹0</p>
+        </div>
+        <div>
+          <p class="label-xs">Total Invested</p>
+          <p id="inc-total-inv" class="text-xs font-extrabold text-gray-900 mt-1">₹0</p>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="ui-card p-2 flex items-center gap-1.5 overflow-x-auto">
+        <button id="flt-all" type="button" onclick="applyLedgerFilter('all')"
+          class="px-3 py-1.5 rounded-xl text-[11px] font-bold btn-purple text-white shrink-0 transition">
+          All Sources
+        </button>
+        <button id="flt-yields" type="button" onclick="applyLedgerFilter('yields')"
+          class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-purple-50/70 text-gray-600 shrink-0 transition">
+          Yields
+        </button>
+        <button id="flt-recharge" type="button" onclick="applyLedgerFilter('recharge')"
+          class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-purple-50/70 text-gray-600 shrink-0 transition">
+          Recharge
+        </button>
+        <button id="flt-rebates" type="button" onclick="applyLedgerFilter('rebates')"
+          class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-purple-50/70 text-gray-600 shrink-0 transition">
+          Rebates
+        </button>
+      </div>
+
+      <!-- Ledger / Empty Packages Card -->
+      <div class="ui-card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[13.5px] font-bold text-gray-900">Income &amp; Activity</h2>
+          <a href="plans.html" class="text-[11px] font-bold text-purple-800">+ View Plans</a>
+        </div>
+        <div id="income-ledger-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Income Details Modal -->
+  <div id="income-details-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white w-full max-w-[350px] rounded-2xl p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-gray-900">Income Breakdown</h3>
+        <button type="button" onclick="closeIncomeDetailsModal()" class="text-gray-400 hover:text-gray-700 text-xs font-bold">✕</button>
+      </div>
+      <div class="bg-purple-50/80 border border-purple-100 rounded-xl p-3 text-xs space-y-2">
+        <div class="flex justify-between">
+          <span class="text-gray-600">Active Packages:</span>
+          <span id="mod-active-pkgs" class="font-bold text-gray-900">0</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">Estimated Daily Return:</span>
+          <span id="mod-daily-ret" class="font-bold text-purple-900">₹0</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">Total Invested:</span>
+          <span id="mod-total-inv" class="font-bold text-gray-900">₹0</span>
+        </div>
+      </div>
+      <button type="button" onclick="closeIncomeDetailsModal()" class="btn-purple w-full text-white py-2.5 rounded-xl shadow">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    let activeFilter = "all";
+
+    function renderIncomeSummary() {
+      const state = getPortalState();
+      document.getElementById("inc-avail-bal").textContent = "₹" + Number(state.availableBalance || 0).toLocaleString("en-IN");
+      document.getElementById("inc-recharge-bal").textContent = "₹" + Number(state.rechargeBalance || 0).toLocaleString("en-IN");
+      document.getElementById("inc-total-bal").textContent = "₹" + Number(state.totalIncome || 0).toLocaleString("en-IN");
+
+      const activePkgs = Number(state.activePackages || 0);
+      const dailyRet = Number(state.dailyReturn || 0);
+      const totalInv = Number(state.totalInvested || 0);
+
+      document.getElementById("inc-active-pkgs").textContent = activePkgs;
+      document.getElementById("inc-daily-ret").textContent = "₹" + dailyRet.toLocaleString("en-IN");
+      document.getElementById("inc-total-inv").textContent = "₹" + totalInv.toLocaleString("en-IN");
+
+      document.getElementById("mod-active-pkgs").textContent = activePkgs;
+      document.getElementById("mod-daily-ret").textContent = "₹" + dailyRet.toLocaleString("en-IN");
+      document.getElementById("mod-total-inv").textContent = "₹" + totalInv.toLocaleString("en-IN");
+    }
+
+    function getLedgerItems() {
+      const state = getPortalState();
+      const baseLedger = Array.isArray(APP_CONFIG.incomeLedger) ? APP_CONFIG.incomeLedger : [];
+      const depositItems = (state.deposits || []).map((d, idx) => ({
+        id: `dep-${idx}`,
+        category: "recharge",
+        title: `Recharge (${d.method || "UPI"})`,
+        time: d.time || "Recent",
+        amount: Number(d.amount || 0),
+        positive: true
+      }));
+      return [...depositItems, ...baseLedger];
+    }
+
+    function applyLedgerFilter(cat) {
+      activeFilter = cat;
+      ["all", "yields", "recharge", "rebates"].forEach(key => {
+        const btn = document.getElementById(`flt-${key}`);
+        if (!btn) return;
+        btn.className = key === cat
+          ? "px-3 py-1.5 rounded-xl text-[11px] font-bold btn-purple text-white shrink-0 transition"
+          : "px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-purple-50/70 text-gray-600 shrink-0 transition";
+      });
+
+      const allItems = getLedgerItems();
+      const filtered = cat === "all"
+        ? allItems
+        : allItems.filter(item => item.category === cat);
+
+      const container = document.getElementById("income-ledger-list");
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="text-center py-6 space-y-2">
+            <p class="text-xs font-bold text-gray-800">No Packages / Records Found</p>
+            <p class="label-xs">Start a plan from Home to begin earning daily returns.</p>
+            <a href="plans.html" class="inline-block btn-purple text-white text-[11px] font-bold px-4 py-2 rounded-xl mt-1">
+              Explore Plans
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="bg-purple-50/50 border border-purple-100 rounded-xl px-3 py-2.5 flex items-center justify-between text-xs">
+          <div>
+            <p class="font-bold text-gray-900">${item.title}</p>
+            <p class="label-xs">${item.time || "Today"}</p>
+          </div>
+          <span class="font-extrabold ${item.positive === false ? "text-gray-700" : "text-purple-900"}">
+            ${item.positive === false ? "-" : "+"}₹${Number(item.amount || 0).toLocaleString("en-IN")}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function openIncomeDetailsModal() {
+      document.getElementById("income-details-modal").classList.remove("hidden");
+    }
+
+    function closeIncomeDetailsModal() {
+      document.getElementById("income-details-modal").classList.add("hidden");
+    }
+
+    renderIncomeSummary();
+    applyLedgerFilter("all");
+    renderBottomNav("income");
+  </script>
+</body>
+</html>

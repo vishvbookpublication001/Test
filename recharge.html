@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallet — Member Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex justify-center">
+  <div class="mobile-frame flex flex-col">
+    <!-- Top Purple Header -->
+    <div class="purple-grad h-36 w-full rounded-b-3xl p-4 text-white flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <a href="plans.html" class="text-xs font-semibold bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full transition">← Back</a>
+        <span class="text-sm font-bold">Wallet &amp; Funds</span>
+        <a href="bank.html" class="text-[11px] font-semibold bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-full transition">Bank / UPI</a>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-white/15 rounded-2xl px-3 py-2">
+          <p class="text-[10px] text-purple-100">Recharge Balance</p>
+          <p id="wallet-recharge-bal" class="text-sm font-extrabold">₹0</p>
+        </div>
+        <div class="bg-white/15 rounded-2xl px-3 py-2">
+          <p class="text-[10px] text-purple-100">Available Balance</p>
+          <p id="wallet-avail-bal" class="text-sm font-extrabold">₹0</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-3.5 -mt-4 z-10 space-y-3">
+      <!-- Mode Switch: Recharge / Withdraw -->
+      <div class="ui-card p-1.5 grid grid-cols-2 gap-1.5">
+        <button id="btn-recharge-tab" type="button" onclick="switchMode('recharge')"
+          class="py-2 rounded-xl text-xs font-bold btn-purple text-white shadow transition">
+          Recharge
+        </button>
+        <button id="btn-withdraw-tab" type="button" onclick="switchMode('withdraw')"
+          class="py-2 rounded-xl text-xs font-semibold text-gray-600 bg-purple-50/70 transition">
+          Withdraw
+        </button>
+      </div>
+
+      <!-- Action Form Card -->
+      <div class="ui-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="form-heading" class="text-[13.5px] font-bold text-gray-900">Recharge Amount</h2>
+          <span id="form-limit-note" class="label-xs">Min ₹300</span>
+        </div>
+
+        <!-- Quick Presets (Recharge) -->
+        <div id="preset-amounts" class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="setAmount(300)" class="py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 border border-purple-100 hover:bg-purple-100 transition">₹300</button>
+          <button type="button" onclick="setAmount(500)" class="py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 border border-purple-100 hover:bg-purple-100 transition">₹500</button>
+          <button type="button" onclick="setAmount(1000)" class="py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 border border-purple-100 hover:bg-purple-100 transition">₹1,000</button>
+          <button type="button" onclick="setAmount(2500)" class="py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 border border-purple-100 hover:bg-purple-100 transition">₹2,500</button>
+        </div>
+
+        <form id="wallet-form" onsubmit="handleWalletSubmit(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">Amount (₹)</label>
+            <input id="amount-input" type="number" min="1" required placeholder="Enter amount"
+              class="w-full px-3 py-2.5 text-xs font-bold text-gray-900 bg-gray-50/70 border border-gray-200 rounded-xl outline-none focus:border-purple-600" />
+          </div>
+
+          <div id="channel-box">
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">Payment Channel</label>
+            <select id="channel-select" class="w-full px-3 py-2.5 text-xs font-semibold text-gray-800 bg-gray-50/70 border border-gray-200 rounded-xl outline-none focus:border-purple-600">
+              <option value="UPI Instant">UPI Instant</option>
+              <option value="QR Gateway">QR Gateway</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+
+          <p id="wallet-feedback" class="text-[11px] font-semibold text-purple-900 bg-purple-50/80 border border-purple-100 rounded-xl px-3 py-2 hidden"></p>
+
+          <button id="wallet-submit-btn" type="submit" class="btn-purple w-full text-white py-3 rounded-xl shadow-md">
+            Proceed to Recharge →
+          </button>
+        </form>
+      </div>
+
+      <!-- Recent Deposits Card -->
+      <div class="ui-card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[13.5px] font-bold text-gray-900">Recent Deposits</h3>
+          <span class="label-xs">Activity log</span>
+        </div>
+        <div id="deposits-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let currentMode = params.get("mode") === "withdraw" ? "withdraw" : "recharge";
+
+    function renderBalances() {
+      const state = getPortalState();
+      document.getElementById("wallet-recharge-bal").textContent = "₹" + Number(state.rechargeBalance || 0).toLocaleString("en-IN");
+      document.getElementById("wallet-avail-bal").textContent = "₹" + Number(state.availableBalance || 0).toLocaleString("en-IN");
+
+      const listEl = document.getElementById("deposits-list");
+      const deposits = state.deposits || [];
+      if (!deposits.length) {
+        listEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-3">No recent deposits yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = deposits.map(d => `
+        <div class="bg-purple-50/50 border border-purple-100 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+          <div>
+            <p class="font-bold text-gray-900">₹${Number(d.amount || 0).toLocaleString("en-IN")}</p>
+            <p class="label-xs">${d.method || "UPI"} • ${d.time || "Just now"}</p>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${d.status === "Success" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+            ${d.status || "Pending"}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function setAmount(val) {
+      document.getElementById("amount-input").value = val;
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const isWithdraw = mode === "withdraw";
+      document.getElementById("btn-recharge-tab").className = !isWithdraw
+        ? "py-2 rounded-xl text-xs font-bold btn-purple text-white shadow transition"
+        : "py-2 rounded-xl text-xs font-semibold text-gray-600 bg-purple-50/70 transition";
+      document.getElementById("btn-withdraw-tab").className = isWithdraw
+        ? "py-2 rounded-xl text-xs font-bold btn-purple text-white shadow transition"
+        : "py-2 rounded-xl text-xs font-semibold text-gray-600 bg-purple-50/70 transition";
+
+      document.getElementById("form-heading").textContent = isWithdraw ? "Withdraw Amount" : "Recharge Amount";
+      document.getElementById("form-limit-note").textContent = isWithdraw
+        ? `Min ₹${APP_CONFIG.minWithdraw}`
+        : `Min ₹${APP_CONFIG.minDeposit}`;
+      document.getElementById("preset-amounts").classList.toggle("hidden", isWithdraw);
+      document.getElementById("channel-box").classList.toggle("hidden", isWithdraw);
+      document.getElementById("wallet-submit-btn").textContent = isWithdraw
+        ? "Request Withdrawal →"
+        : "Proceed to Recharge →";
+      document.getElementById("wallet-feedback").classList.add("hidden");
+    }
+
+    function handleWalletSubmit(e) {
+      e.preventDefault();
+      const amount = Number(document.getElementById("amount-input").value || 0);
+      const feedback = document.getElementById("wallet-feedback");
+      const state = getPortalState();
+
+      if (amount <= 0) return;
+
+      if (currentMode === "recharge") {
+        if (amount < APP_CONFIG.minDeposit) {
+          feedback.textContent = `Minimum recharge amount ₹${APP_CONFIG.minDeposit} hai.`;
+          feedback.classList.remove("hidden");
+          return;
+        }
+        const method = document.getElementById("channel-select").value;
+        state.rechargeBalance = Number(state.rechargeBalance || 0) + amount;
+        state.deposits = [
+          { amount, method, time: "Just now", status: "Success" },
+          ...(state.deposits || [])
+        ].slice(0, 8);
+        savePortalState(state);
+        renderBalances();
+        feedback.textContent = `₹${amount.toLocaleString("en-IN")} recharge balance mein add ho gaya.`;
+        feedback.classList.remove("hidden");
+        document.getElementById("amount-input").value = "";
+      } else {
+        if (amount < APP_CONFIG.minWithdraw) {
+          feedback.textContent = `Minimum withdrawal amount ₹${APP_CONFIG.minWithdraw} hai.`;
+          feedback.classList.remove("hidden");
+          return;
+        }
+        if (amount > Number(state.availableBalance || 0)) {
+          feedback.textContent = "Available balance se zyada amount withdraw nahi ho sakta.";
+          feedback.classList.remove("hidden");
+          return;
+        }
+        state.availableBalance = Number(state.availableBalance || 0) - amount;
+        savePortalState(state);
+        renderBalances();
+        feedback.textContent = `₹${amount.toLocaleString("en-IN")} withdrawal request submit ho gayi.`;
+        feedback.classList.remove("hidden");
+        document.getElementById("amount-input").value = "";
+      }
+    }
+
+    const initialAmt = params.get("amount");
+    if (initialAmt) {
+      setAmount(initialAmt);
+    }
+
+    switchMode(currentMode);
+    renderBalances();
+    renderBottomNav("plans");
+  </script>
+</body>
+</html>

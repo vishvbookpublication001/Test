@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank &amp; UPI — Member Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex justify-center">
+  <div class="mobile-frame flex flex-col">
+    <!-- Top Purple Header -->
+    <div class="purple-grad h-32 w-full rounded-b-3xl p-4 text-white flex items-start justify-between">
+      <a href="profile.html" class="text-xs font-semibold bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full transition">← Back</a>
+      <span class="text-sm font-bold">Bank &amp; UPI Settings</span>
+      <span class="text-[11px] font-semibold bg-white/15 px-2.5 py-1 rounded-full">Secure</span>
+    </div>
+
+    <div class="px-3.5 -mt-12 z-10 space-y-3">
+      <!-- Saved Summary Card -->
+      <div id="saved-bank-summary" class="ui-card p-3.5 flex items-center justify-between text-xs hidden">
+        <div>
+          <p class="label-xs">Saved Payout Method</p>
+          <p id="summary-text" class="font-bold text-purple-900 mt-0.5"></p>
+        </div>
+        <span class="text-[10px] font-bold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-full">Saved</span>
+      </div>
+
+      <!-- Payout Form Card -->
+      <div class="ui-card p-4 space-y-3.5">
+        <div>
+          <h1 class="text-[13.5px] font-bold text-gray-900">Payout Account Details</h1>
+          <p class="label-xs mt-0.5">Add your UPI ID or Bank Account for withdrawals</p>
+        </div>
+
+        <!-- Method Toggle -->
+        <div class="grid grid-cols-2 gap-1.5 bg-purple-50/80 p-1 rounded-xl border border-purple-100">
+          <button id="btn-method-upi" type="button" onclick="switchPayoutMethod('upi')"
+            class="py-2 rounded-lg text-xs font-bold btn-purple text-white shadow transition">
+            UPI ID
+          </button>
+          <button id="btn-method-bank" type="button" onclick="switchPayoutMethod('bank')"
+            class="py-2 rounded-lg text-xs font-semibold text-gray-600 transition">
+            Bank Account
+          </button>
+        </div>
+
+        <form id="bank-form" onsubmit="handleSaveBank(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">Account Holder Name</label>
+            <input id="bank-name" type="text" required placeholder="Enter full name as per bank/UPI"
+              class="w-full px-3 py-2.5 text-xs text-gray-900 bg-gray-50/70 border border-gray-200 rounded-xl outline-none focus:border-purple-600" />
+          </div>
+
+          <div id="upi-fields">
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">UPI ID</label>
+            <input id="bank-upi" type="text" placeholder="example@upi"
+              class="w-full px-3 py-2.5 text-xs text-gray-900 bg-gray-50/70 border border-gray-200 rounded-xl outline-none focus:border-purple-600" />
+          </div>
+
+          <div id="bank-fields" class="space-y-3 hidden">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">Account Number</label>
+              <input id="bank-acc" type="text" inputmode="numeric" placeholder="Enter bank account number"
+                class="w-full px-3 py-2.5 text-xs text-gray-900 bg-gray-50/70 border border-gray-200 rounded-xl outline-none focus:border-purple-600" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">IFSC Code</label>
+              <input id="bank-ifsc" type="text" maxlength="11" placeholder="e.g. SBIN0001234"
+                class="w-full px-3 py-2.5 text-xs text-gray-900 bg-gray-50/70 border border-gray-200 rounded-xl outline-none focus:border-purple-600 uppercase" />
+            </div>
+          </div>
+
+          <p id="bank-feedback" class="text-[11px] font-semibold text-purple-900 bg-purple-50/80 border border-purple-100 rounded-xl px-3 py-2 hidden"></p>
+
+          <button type="submit" class="btn-purple w-full text-white py-3 rounded-xl shadow-md">
+            Save Payout Details
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    let activeMethod = "upi";
+
+    function switchPayoutMethod(method) {
+      activeMethod = method;
+      const isUpi = method === "upi";
+      document.getElementById("btn-method-upi").className = isUpi
+        ? "py-2 rounded-lg text-xs font-bold btn-purple text-white shadow transition"
+        : "py-2 rounded-lg text-xs font-semibold text-gray-600 transition";
+      document.getElementById("btn-method-bank").className = !isUpi
+        ? "py-2 rounded-lg text-xs font-bold btn-purple text-white shadow transition"
+        : "py-2 rounded-lg text-xs font-semibold text-gray-600 transition";
+
+      document.getElementById("upi-fields").classList.toggle("hidden", !isUpi);
+      document.getElementById("bank-fields").classList.toggle("hidden", isUpi);
+    }
+
+    function hydrateBankForm() {
+      const state = getPortalState();
+      const b = state.bankDetails || {};
+      if (b.realName) document.getElementById("bank-name").value = b.realName;
+      if (b.upiId) document.getElementById("bank-upi").value = b.upiId;
+      if (b.accountNumber) document.getElementById("bank-acc").value = b.accountNumber;
+      if (b.ifsc) document.getElementById("bank-ifsc").value = b.ifsc;
+
+      switchPayoutMethod(b.method === "bank" ? "bank" : "upi");
+
+      if (b.realName && (b.upiId || b.accountNumber)) {
+        document.getElementById("saved-bank-summary").classList.remove("hidden");
+        document.getElementById("summary-text").textContent = b.method === "bank"
+          ? `${b.realName} • A/C ${b.accountNumber}`
+          : `${b.realName} • ${b.upiId}`;
+      }
+    }
+
+    function handleSaveBank(e) {
+      e.preventDefault();
+      const realName = document.getElementById("bank-name").value.trim();
+      const upiId = document.getElementById("bank-upi").value.trim();
+      const accountNumber = document.getElementById("bank-acc").value.trim();
+      const ifsc = document.getElementById("bank-ifsc").value.trim().toUpperCase();
+      const feedback = document.getElementById("bank-feedback");
+
+      if (activeMethod === "upi" && !upiId) {
+        feedback.textContent = "Please enter a valid UPI ID.";
+        feedback.classList.remove("hidden");
+        return;
+      }
+      if (activeMethod === "bank" && (!accountNumber || !ifsc)) {
+        feedback.textContent = "Please enter both Account Number and IFSC Code.";
+        feedback.classList.remove("hidden");
+        return;
+      }
+
+      const state = getPortalState();
+      state.bankDetails = {
+        method: activeMethod,
+        realName,
+        upiId,
+        accountNumber,
+        ifsc
+      };
+      savePortalState(state);
+      hydrateBankForm();
+
+      feedback.textContent = "Payout details save ho gayi hain.";
+      feedback.classList.remove("hidden");
+    }
+
+    hydrateBankForm();
+    renderBottomNav("profile");
+  </script>
+</body>
+</html>

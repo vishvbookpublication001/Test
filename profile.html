@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — Member Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex justify-center">
+  <div class="mobile-frame flex flex-col">
+    <!-- Top Purple Header -->
+    <div class="purple-grad h-36 w-full rounded-b-3xl p-4 text-white flex items-start justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-lg font-extrabold">
+          👤
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 id="profile-phone" class="text-sm font-extrabold tracking-tight">+91 98****0000</h1>
+            <span id="profile-vip-badge" class="text-[10px] font-bold bg-white/20 px-2 py-0.5 rounded-full">VIP 0</span>
+          </div>
+          <p class="text-[11px] text-purple-100 mt-0.5">Member Account</p>
+        </div>
+      </div>
+
+      <a href="notifications.html" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs transition" title="Notifications">
+        🔔
+      </a>
+    </div>
+
+    <div class="px-3.5 -mt-12 z-10 space-y-3">
+      <!-- Balances Card -->
+      <div class="ui-card p-3.5">
+        <div class="grid grid-cols-3 gap-2 text-center divide-x divide-purple-100">
+          <div class="px-1">
+            <p class="label-xs">Available</p>
+            <p id="prof-avail-bal" class="text-xs font-extrabold text-purple-900 mt-1">₹0</p>
+          </div>
+          <div class="px-1">
+            <p class="label-xs">Recharge</p>
+            <p id="prof-recharge-bal" class="text-xs font-extrabold text-purple-900 mt-1">₹0</p>
+          </div>
+          <div class="px-1">
+            <p class="label-xs">Total Income</p>
+            <p id="prof-total-income" class="text-xs font-extrabold text-purple-900 mt-1">₹0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Quick Action Tiles -->
+      <div class="ui-card p-3.5">
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <a href="recharge.html" class="bg-purple-50/70 hover:bg-purple-100/70 border border-purple-100 rounded-2xl p-2 flex flex-col items-center gap-1 transition">
+            <span class="text-sm">💳</span>
+            <span class="text-[10.5px] font-semibold text-gray-800">Deposit</span>
+          </a>
+          <a href="recharge.html?mode=withdraw" class="bg-purple-50/70 hover:bg-purple-100/70 border border-purple-100 rounded-2xl p-2 flex flex-col items-center gap-1 transition">
+            <span class="text-sm">💸</span>
+            <span class="text-[10.5px] font-semibold text-gray-800">Withdraw</span>
+          </a>
+          <a href="bank.html" class="bg-purple-50/70 hover:bg-purple-100/70 border border-purple-100 rounded-2xl p-2 flex flex-col items-center gap-1 transition">
+            <span class="text-sm">🏦</span>
+            <span class="text-[10.5px] font-semibold text-gray-800">Bank Card</span>
+          </a>
+          <a href="invite.html" class="bg-purple-50/70 hover:bg-purple-100/70 border border-purple-100 rounded-2xl p-2 flex flex-col items-center gap-1 transition">
+            <span class="text-sm">🎁</span>
+            <span class="text-[10.5px] font-semibold text-gray-800">Invite</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- More Services List -->
+      <div class="ui-card divide-y divide-purple-50 overflow-hidden">
+        <a href="bank.html" class="px-4 py-3 flex items-center justify-between text-xs hover:bg-purple-50/40 transition">
+          <div class="flex items-center gap-2.5">
+            <span>💳</span>
+            <span class="font-semibold text-gray-800">Bank &amp; UPI Account</span>
+          </div>
+          <span id="prof-bank-status" class="text-[11px] font-bold text-purple-800">Not Set ›</span>
+        </a>
+
+        <a href="notifications.html" class="px-4 py-3 flex items-center justify-between text-xs hover:bg-purple-50/40 transition">
+          <div class="flex items-center gap-2.5">
+            <span>🔔</span>
+            <span class="font-semibold text-gray-800">Notification Center</span>
+          </div>
+          <span class="text-gray-400 font-bold">›</span>
+        </a>
+
+        <a href="plans.html?tab=team" class="px-4 py-3 flex items-center justify-between text-xs hover:bg-purple-50/40 transition">
+          <div class="flex items-center gap-2.5">
+            <span>👥</span>
+            <span class="font-semibold text-gray-800">My Team &amp; Referrals</span>
+          </div>
+          <span class="text-gray-400 font-bold">›</span>
+        </a>
+
+        <button type="button" onclick="openSupportModal()" class="w-full px-4 py-3 flex items-center justify-between text-xs hover:bg-purple-50/40 transition text-left">
+          <div class="flex items-center gap-2.5">
+            <span>🎧</span>
+            <span class="font-semibold text-gray-800">24/7 Customer Support</span>
+          </div>
+          <span class="text-gray-400 font-bold">›</span>
+        </button>
+
+        <button type="button" onclick="resetPortalState()" class="w-full px-4 py-3 flex items-center justify-between text-xs hover:bg-purple-50/40 transition text-left">
+          <div class="flex items-center gap-2.5">
+            <span>🔄</span>
+            <span class="font-semibold text-gray-700">Reset Demo Data</span>
+          </div>
+          <span class="text-gray-400 font-bold">›</span>
+        </button>
+
+        <a href="index.html" class="px-4 py-3 flex items-center justify-between text-xs hover:bg-purple-50/40 transition">
+          <div class="flex items-center gap-2.5">
+            <span>🚪</span>
+            <span class="font-bold text-purple-900">Logout</span>
+          </div>
+          <span class="text-purple-800 font-bold">›</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    const state = getPortalState();
+    document.getElementById("profile-phone").textContent = state.phone || APP_CONFIG.profileData.phoneMasked;
+    document.getElementById("profile-vip-badge").textContent = state.vipBadge || APP_CONFIG.profileData.vipBadge;
+    document.getElementById("prof-avail-bal").textContent = "₹" + Number(state.availableBalance || 0).toLocaleString("en-IN");
+    document.getElementById("prof-recharge-bal").textContent = "₹" + Number(state.rechargeBalance || 0).toLocaleString("en-IN");
+    document.getElementById("prof-total-income").textContent = "₹" + Number(state.totalIncome || 0).toLocaleString("en-IN");
+
+    const b = state.bankDetails || {};
+    if (b.realName && (b.upiId || b.accountNumber)) {
+      document.getElementById("prof-bank-status").textContent = b.method === "bank" ? "Bank Added ›" : "UPI Added ›";
+    }
+
+    renderBottomNav("profile");
+  </script>
+</body>
+</html>

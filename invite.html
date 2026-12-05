@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invite Friends — Member Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex justify-center">
+  <div class="mobile-frame flex flex-col">
+    <!-- Top Purple Header -->
+    <div class="purple-grad h-28 w-full rounded-b-3xl p-4 text-white flex items-start justify-between">
+      <a href="plans.html" class="text-xs font-semibold bg-white/15 px-2.5 py-1 rounded-full">←</a>
+      <span class="text-sm font-bold">Invite &amp; Earn</span>
+      <span class="w-6"></span>
+    </div>
+
+    <div class="px-3.5 -mt-12 z-10 space-y-3">
+      <!-- Invite Code & Link Card -->
+      <div class="ui-card p-5 text-center space-y-3">
+        <div class="w-11 h-11 rounded-2xl purple-grad text-white mx-auto flex items-center justify-center text-base shadow-sm">
+          🎁
+        </div>
+        <div>
+          <h1 class="text-[14px] font-bold text-gray-900">Invite Friends &amp; Earn</h1>
+          <p class="label-xs mt-0.5">Share your referral code and earn multi-level commission</p>
+        </div>
+
+        <div class="bg-purple-50/80 border border-purple-100 rounded-xl p-3">
+          <p class="label-xs">Your Invite Code</p>
+          <p id="inv-code-val" class="text-base font-extrabold text-purple-900 mt-0.5">DEMO123</p>
+        </div>
+
+        <div class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-left">
+          <span id="inv-link-val" class="text-[11px] text-gray-600 truncate">https://portal.example.com/ref/DEMO123</span>
+          <button onclick="copyInvite()" class="btn-purple text-white text-[11px] px-3 py-1.5 rounded-lg shrink-0">
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <!-- Commission Levels Card -->
+      <div class="ui-card p-4 space-y-2.5">
+        <h2 class="text-xs font-bold text-gray-900">Commission Structure</h2>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-2.5">
+            <p class="label-xs">Level 1</p>
+            <p class="text-sm font-extrabold text-purple-900 mt-0.5">40%</p>
+          </div>
+          <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-2.5">
+            <p class="label-xs">Level 2</p>
+            <p class="text-sm font-extrabold text-purple-900 mt-0.5">3%</p>
+          </div>
+          <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-2.5">
+            <p class="label-xs">Level 3</p>
+            <p class="text-sm font-extrabold text-purple-900 mt-0.5">1%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    const code = APP_CONFIG.defaultInviteCode || "DEMO123";
+    const shareLink = `${window.location.origin}/index.html?ref=${code}`;
+    document.getElementById("inv-code-val").textContent = code;
+    document.getElementById("inv-link-val").textContent = shareLink;
+
+    function copyInvite() {
+      navigator.clipboard?.writeText(shareLink);
+      alert("Invite link copy ho gaya: " + shareLink);
+    }
+
+    renderBottomNav("team");
+  </script>
+</body>
+</html>
