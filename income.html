@@ -150,8 +150,8 @@
       const depositItems = (state.deposits || []).map((d, idx) => ({
         id: `dep-${idx}`,
         category: "recharge",
-        title: `Recharge (${d.method || "UPI"})`,
-        time: d.time || "Recent",
+        title: `Recharge (${d.method || d.gateway || "UPI"})`,
+        time: d.time || d.date || "Recent",
         amount: Number(d.amount || 0),
         positive: true
       }));
