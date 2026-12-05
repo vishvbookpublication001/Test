@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen flex justify-center">
   <div class="mobile-frame flex flex-col">
     <!-- Top Purple Header Banner -->
     <div class="purple-grad h-32 w-full rounded-b-3xl p-4 text-white flex items-start justify-between">
@@ -213,4 +213,212 @@
         <div class="ui-card p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-[13.5
+              <h3 class="text-[13.5px] font-bold text-gray-900">My Team Overview</h3>
+              <p class="label-xs">3-level referral commission structure</p>
+            </div>
+            <a href="invite.html" class="btn-purple text-white text-[11px] px-3 py-1.5 rounded-lg">
+              Invite Link
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-2.5">
+              <p class="label-xs">Level 1</p>
+              <p class="text-xs font-extrabold text-purple-900 mt-0.5">40%</p>
+              <p class="label-xs mt-0.5">0 Members</p>
+            </div>
+            <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-2.5">
+              <p class="label-xs">Level 2</p>
+              <p class="text-xs font-extrabold text-purple-900 mt-0.5">3%</p>
+              <p class="label-xs mt-0.5">0 Members</p>
+            </div>
+            <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-2.5">
+              <p class="label-xs">Level 3</p>
+              <p class="text-xs font-extrabold text-purple-900 mt-0.5">1%</p>
+              <p class="label-xs mt-0.5">0 Members</p>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-gray-600 truncate">${shareLink}</span>
+            <button type="button" onclick="navigator.clipboard?.writeText('${shareLink}'); alert('Referral link copied.');"
+              class="btn-purple text-white text-[11px] px-3 py-1 rounded-lg shrink-0">
+              Copy
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadTab(tab) {
+      if (tab === "team") {
+        renderTeamView();
+        return;
+      }
+
+      const isNormal = tab === "normal";
+      document.getElementById("btn-normal").className = isNormal
+        ? "py-2 rounded-xl text-xs font-bold btn-purple text-white shadow transition"
+        : "py-2 rounded-xl text-xs font-semibold text-gray-600 bg-purple-50/70 transition";
+      document.getElementById("btn-vip").className = !isNormal
+        ? "py-2 rounded-xl text-xs font-bold btn-purple text-white shadow transition"
+        : "py-2 rounded-xl text-xs font-semibold text-gray-600 bg-purple-50/70 transition";
+
+      const list = APP_CONFIG.plans[tab] || [];
+      currentPlansCache = list;
+
+      document.getElementById("plans-list").innerHTML = list.map((p, idx) => `
+        <div class="ui-card p-4">
+          <h3 class="text-[13.5px] font-bold text-gray-900 mb-3">${p.title}</h3>
+          <div class="flex items-center gap-3.5">
+            <div class="w-20 h-20 rounded-xl purple-grad text-white flex flex-col justify-between p-2 shrink-0 relative overflow-hidden">
+              <span class="text-[9px] font-semibold bg-black/40 px-1.5 py-0.5 rounded w-fit">${p.badge}</span>
+              <span class="text-[11px] font-extrabold leading-tight">Offer Pack</span>
+            </div>
+
+            <div class="flex-1 text-xs space-y-1.5">
+              <div class="flex justify-between items-center">
+                <span class="text-gray-500 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-purple-700"></span>Price</span>
+                <span class="font-bold text-purple-900">₹${Number(p.price).toLocaleString("en-IN")}</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-500 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-purple-700"></span>Daily</span>
+                <span class="font-bold text-purple-900">₹${Number(p.daily).toLocaleString("en-IN")}</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-500 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-purple-700"></span>Total</span>
+                <span class="font-bold text-purple-900">₹${Number(p.total).toLocaleString("en-IN")}</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-500 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-purple-700"></span>End day</span>
+                <span class="font-semibold text-gray-800">${p.days}</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="openPurchaseModal(${idx})" class="btn-purple w-full text-white py-2.5 rounded-xl mt-3.5 flex items-center justify-between px-4 shadow-sm hover:opacity-95 transition">
+            <span class="mx-auto">Buy Now 🛒</span>
+            <span class="w-5 h-5 rounded-full bg-white text-purple-900 flex items-center justify-center text-[11px] font-extrabold">›</span>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function openPurchaseModal(index) {
+      const plan = currentPlansCache[index];
+      if (!plan) return;
+      selectedPlanForPurchase = plan;
+
+      const state = getPortalState();
+      const coins = getWalletCoins(state);
+      const price = Number(plan.price || 0);
+      const daily = Number(plan.daily || 0);
+      const total = Number(plan.total || 0);
+      const isEnough = coins >= price;
+
+      document.getElementById("cp-wallet-bal").textContent = "₹" + coins.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("cp-tier").textContent = plan.title;
+      document.getElementById("cp-price").textContent = "₹" + price.toLocaleString("en-IN");
+      document.getElementById("cp-daily").textContent = "+₹" + daily.toLocaleString("en-IN") + "/day";
+      document.getElementById("cp-days").textContent = plan.days;
+      document.getElementById("cp-total").textContent = "₹" + total.toLocaleString("en-IN");
+
+      const badge = document.getElementById("cp-balance-badge");
+      const warn = document.getElementById("cp-low-warning");
+      const actionBtn = document.getElementById("cp-action-btn");
+
+      if (!isEnough) {
+        badge.textContent = "Low Coins";
+        badge.className = "text-[10px] font-bold bg-red-100 text-red-600 px-2.5 py-1 rounded-full";
+        document.getElementById("cp-low-text").textContent =
+          `Insufficient wallet coins. You need ₹${price.toLocaleString("en-IN")}, but have ₹${coins.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`;
+        warn.classList.remove("hidden");
+        actionBtn.textContent = "Recharge Coins Now →";
+        actionBtn.className = "col-span-3 py-2.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow transition";
+      } else {
+        badge.textContent = "Sufficient";
+        badge.className = "text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full";
+        warn.classList.add("hidden");
+        actionBtn.textContent = "Confirm Purchase →";
+        actionBtn.className = "col-span-3 py-2.5 rounded-xl text-xs font-bold text-white btn-purple shadow transition";
+      }
+
+      document.getElementById("confirm-purchase-modal").classList.remove("hidden");
+    }
+
+    function closePurchaseModal() {
+      document.getElementById("confirm-purchase-modal").classList.add("hidden");
+      selectedPlanForPurchase = null;
+    }
+
+    function handleConfirmPurchase() {
+      const plan = selectedPlanForPurchase;
+      if (!plan) return;
+
+      const state = getPortalState();
+      const coins = getWalletCoins(state);
+      const price = Number(plan.price || 0);
+
+      if (coins < price) {
+        window.location.href = `recharge.html?amount=${price}`;
+        return;
+      }
+
+      let remaining = price;
+      const rec = Number(state.rechargeBalance || 0);
+      if (rec >= remaining) {
+        state.rechargeBalance = rec - remaining;
+      } else {
+        remaining -= rec;
+        state.rechargeBalance = 0;
+        state.availableBalance = Math.max(0, Number(state.availableBalance || 0) - remaining);
+      }
+
+      state.activePackages = Number(state.activePackages || 0) + 1;
+      state.dailyReturn = Number(state.dailyReturn || 0) + Number(plan.daily || 0);
+      state.totalInvested = Number(state.totalInvested || 0) + price;
+
+      savePortalState(state);
+      closePurchaseModal();
+      window.location.href = "income.html";
+    }
+
+    function openTelegramModal() {
+      document.getElementById("telegram-modal").classList.remove("hidden");
+    }
+
+    function closeTelegramModal() {
+      document.getElementById("telegram-modal").classList.add("hidden");
+      const state = getPortalState();
+      state.telegramPromptShown = true;
+      savePortalState(state);
+    }
+
+    function joinTelegramNow() {
+      const state = getPortalState();
+      state.telegramPromptShown = true;
+      savePortalState(state);
+      window.open("https://t.me/aditya_kumar_60", "_blank");
+      closeTelegramModal();
+    }
+
+    function openWelcomeModal() {
+      document.getElementById("modal-min-dep").textContent = "₹" + APP_CONFIG.minDeposit;
+      document.getElementById("modal-min-with").textContent = "₹" + APP_CONFIG.minWithdraw;
+      document.getElementById("welcome-modal").classList.remove("hidden");
+    }
+
+    function closeWelcomeModal() {
+      document.getElementById("welcome-modal").classList.add("hidden");
+    }
+
+    loadTab(initialTab);
+    renderBottomNav(initialTab === "team" ? "team" : "plans");
+
+    const initState = getPortalState();
+    if (initState.isNewUser && !initState.telegramPromptShown) {
+      openTelegramModal();
+    }
+  </script>
+</body>
+</html>
