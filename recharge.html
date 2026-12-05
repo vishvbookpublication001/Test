@@ -114,7 +114,7 @@
         <div class="bg-purple-50/50 border border-purple-100 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
           <div>
             <p class="font-bold text-gray-900">₹${Number(d.amount || 0).toLocaleString("en-IN")}</p>
-            <p class="label-xs">${d.method || "UPI"} • ${d.time || "Just now"}</p>
+            <p class="label-xs">${d.method || d.gateway || "UPI"} • ${d.time || d.date || "Just now"}</p>
           </div>
           <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${d.status === "Success" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
             ${d.status || "Pending"}
